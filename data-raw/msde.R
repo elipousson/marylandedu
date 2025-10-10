@@ -8,7 +8,6 @@ library(getdata)
 #   ) |>
 #   View()
 
-
 fix_lss <- function(data) {
   if (!rlang::has_name(data, "lea_number")) {
     data <- dplyr::mutate(
@@ -125,14 +124,28 @@ fix_school_name <- function(data) {
     ) |>
     mutate(
       school_name = case_when(
-        (year < 2005) & (school_name == "Highlandtown Elementary") & (school_number == 215) ~ "Highlandtown Elementary #215",
-        (year < 2005) & (school_name == "Highlandtown Elementary") & (school_number == 237) ~ "Highlandtown Elementary #237",
+        (year < 2005) &
+          (school_name == "Highlandtown Elementary") &
+          (school_number == 215) ~
+          "Highlandtown Elementary #215",
+        (year < 2005) &
+          (school_name == "Highlandtown Elementary") &
+          (school_number == 237) ~
+          "Highlandtown Elementary #237",
         .default = school_name
       ),
       school_name = stringr::str_replace(school_name, " The Arts", " the Arts"),
       school_name = stringr::str_replace(school_name, " Dubois ", " DuBois "),
-      school_name = stringr::str_replace(school_name, "Connexions ", "ConneXions "),
-      school_name = stringr::str_replace(school_name, "/O'Donnel ", "/O'Donnell "),
+      school_name = stringr::str_replace(
+        school_name,
+        "Connexions ",
+        "ConneXions "
+      ),
+      school_name = stringr::str_replace(
+        school_name,
+        "/O'Donnel ",
+        "/O'Donnell "
+      ),
       school_name = stringr::str_replace(school_name, "^Md ", "MD "),
       school_name = stringr::str_replace(school_name, "^Mcps ", "MCPS "),
       school_name = stringr::str_replace(school_name, " For ", " for "),
@@ -143,12 +156,32 @@ fix_school_name <- function(data) {
       school_name = stringr::str_replace(school_name, " (Jacs)", " (JACS)"),
       school_name = stringr::str_replace(school_name, " Mst ", " MST "),
       school_name = stringr::str_replace(school_name, " W.F. ", " W. F. "),
-      school_name = stringr::str_replace(school_name, "Mccormick ", "McCormick "),
+      school_name = stringr::str_replace(
+        school_name,
+        "Mccormick ",
+        "McCormick "
+      ),
       school_name = stringr::str_replace(school_name, " Mcnair ", " McNair "),
-      school_name = stringr::str_replace(school_name, " A. McNair", " E. McNair "),
-      school_name = stringr::str_replace(school_name, " Mckinsey ", " McKinsey "),
-      school_name = stringr::str_replace(school_name, " Mcauliffe ", " McAuliffe "),
-      school_name = stringr::str_replace(school_name, " Mcdonough ", " McDonough "),
+      school_name = stringr::str_replace(
+        school_name,
+        " A. McNair",
+        " E. McNair "
+      ),
+      school_name = stringr::str_replace(
+        school_name,
+        " Mckinsey ",
+        " McKinsey "
+      ),
+      school_name = stringr::str_replace(
+        school_name,
+        " Mcauliffe ",
+        " McAuliffe "
+      ),
+      school_name = stringr::str_replace(
+        school_name,
+        " Mcdonough ",
+        " McDonough "
+      ),
       school_name = stringr::str_replace(school_name, " Mcmechen", " McMechen")
     )
 }
@@ -192,7 +225,9 @@ msde_enrollment <-
     ),
     grade = case_when(
       str_detect(grade, "Grade[:space:]") ~ str_remove(grade, "Grade[:space:]"),
-      grade %in% c("Prekindergarten Age 4", "Prekindergarten", "All Prekindergarten") ~ "PK",
+      grade %in%
+        c("Prekindergarten Age 4", "Prekindergarten", "All Prekindergarten") ~
+        "PK",
       grade %in% c("Kindergarten", "All Kindergarten") ~ "K",
       TRUE ~ "*"
     )
@@ -202,7 +237,18 @@ msde_enrollment <-
     enrolled_count = as.integer(enrolled_count)
   ) %>%
   fix_lss() |>
-  select(year, school_number, school_name, enrolled_count, grade, grade_range, race, date_created, lss_number, lss_name) %>%
+  select(
+    year,
+    school_number,
+    school_name,
+    enrolled_count,
+    grade,
+    grade_range,
+    race,
+    date_created,
+    lss_number,
+    lss_name
+  ) %>%
   arrange(desc(year), lss_number, school_number) |>
   distinct(.keep_all = TRUE)
 
@@ -214,10 +260,12 @@ usethis::use_data(msde_enrollment, overwrite = TRUE)
 msde_student_mobility <- list.files("data-raw/extdata", full.names = TRUE) %>%
   tibble(path = .) %>%
   filter(str_detect(path, "Student_Mobility_")) %>%
-  mutate(data = map(
-    path,
-    ~ read_csv(.x, col_types = cols(.default = "c"))
-  )) %>%
+  mutate(
+    data = map(
+      path,
+      ~ read_csv(.x, col_types = cols(.default = "c"))
+    )
+  ) %>%
   unnest(data) %>%
   janitor::clean_names("snake") %>%
   mutate(
@@ -233,18 +281,29 @@ msde_student_mobility <- list.files("data-raw/extdata", full.names = TRUE) %>%
     entrants_count = coalesce(entrants_cnt, entrants_count),
     withdrawals_pct = coalesce(withdrawals_pct, withdrawals_rate),
     withdrawals_count = coalesce(withdrawals_cnt, withdrawals_count),
-    avg_daily_member_count = coalesce(avg_daily_member_cnt, avg_daily_member_count, average_daily_member_count)
+    avg_daily_member_count = coalesce(
+      avg_daily_member_cnt,
+      avg_daily_member_count,
+      average_daily_member_count
+    )
   ) %>%
   relocate(year, .before = everything()) |>
   fix_lss() |>
-  select(-c(
-    path, academic_year,
-    # create_date,
-    mobility_rate, mobility_cnt,
-    entrants_rate, entrants_cnt,
-    withdrawals_rate, withdrawals_cnt,
-    avg_daily_member_cnt, average_daily_member_count
-  )) %>%
+  select(
+    -c(
+      path,
+      academic_year,
+      # create_date,
+      mobility_rate,
+      mobility_cnt,
+      entrants_rate,
+      entrants_cnt,
+      withdrawals_rate,
+      withdrawals_cnt,
+      avg_daily_member_cnt,
+      average_daily_member_count
+    )
+  ) %>%
   mutate(
     across(
       c(ends_with("_count"), ends_with("_pct")),
@@ -258,7 +317,10 @@ msde_student_mobility <- list.files("data-raw/extdata", full.names = TRUE) %>%
   naniar::replace_with_na_all(condition = ~ .x == "*") |>
   mutate(
     across(c(ends_with("_pct"), all_of("avg_daily_member_count")), as.numeric),
-    across(all_of(c("mobility_count", "entrants_count", "withdrawals_count")), as.integer)
+    across(
+      all_of(c("mobility_count", "entrants_count", "withdrawals_count")),
+      as.integer
+    )
   ) |>
   rename(
     mobile_pct = mobility_pct,
@@ -290,10 +352,12 @@ usethis::use_data(msde_student_mobility, overwrite = TRUE)
 msde_attendance <- list.files("data-raw/extdata", full.names = TRUE) %>%
   tibble(path = .) %>%
   filter(str_detect(path, "Attendance_")) %>%
-  mutate(data = map(
-    path,
-    ~ read_csv(.x, col_types = cols(.default = "c"))
-  )) %>%
+  mutate(
+    data = map(
+      path,
+      ~ read_csv(.x, col_types = cols(.default = "c"))
+    )
+  ) %>%
   unnest(data) %>%
   janitor::clean_names("snake") %>%
   mutate(
@@ -363,10 +427,15 @@ md_nces_directory_list <- purrr::map(
   directory_files,
   \(file) {
     if (grepl(".xlsx$", file)) {
-      data <- openxlsx2::read_xlsx(
+      data <- readxl::read_excel(
         file,
-        convert = FALSE
+        col_types = "text"
       )
+      # } else if (grepl(".xlsx$", file)) {
+      #   data <- openxlsx2::read_xlsx(
+      #     file,
+      #     convert = FALSE
+      #   )
     } else {
       data <- readxl::read_xls(
         file,
@@ -375,7 +444,7 @@ md_nces_directory_list <- purrr::map(
     }
 
     data <- data |>
-    janitor::clean_names("snake")
+      janitor::clean_names("snake")
 
     if (rlang::has_name(data, "academic_year")) {
       data <- data |>
@@ -405,17 +474,20 @@ md_nces_directory_list <- purrr::map(
         )
     }
 
-     if (!rlang::has_name(data, "grade_span")) {
-        data <- data |>
-          dplyr::mutate(
-            grade_span = case_when(
-              school_type %in% c("E", "EM", "EMH", "M", "H", "MH", "EH") ~ school_type,
-              .default = NA_character_
-            )
+    if (!rlang::has_name(data, "grade_span")) {
+      data <- data |>
+        dplyr::mutate(
+          grade_span = case_when(
+            school_type %in% c("E", "EM", "EMH", "M", "H", "MH", "EH") ~
+              school_type,
+            .default = NA_character_
           )
-     }
+        )
+    }
 
-    if (unique(data[["year"]]) < 2010) {
+    wb_year <- unique(data[["year"]])[[1]]
+
+    if (wb_year < 2010) {
       data <- data |>
         dplyr::mutate(
           address = stringr::str_to_title(address),
@@ -444,7 +516,7 @@ md_nces_directory <- md_nces_directory_list |>
     school_number = readr::parse_integer(school_number)
   ) |>
   fix_school_name() |>
-  fix_lss()
+  fix_lss() |>
+  dplyr::filter(!is.na(year))
 
 usethis::use_data(md_nces_directory, overwrite = TRUE)
-
