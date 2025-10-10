@@ -3,9 +3,9 @@
 \docType{data}
 \name{msde_student_mobility}
 \alias{msde_student_mobility}
-\title{Maryland Student Mobility (SY 2003-2023)}
+\title{Maryland Student Mobility (SY 2003-2024)}
 \format{
-A data frame with 35,184 rows and 14 variables:
+A data frame with 36,994 rows and 14 variables:
 \describe{
 \item{\code{year}}{School or academic year for enrollment count, e.g.
 2019 data is from the start of the 2019-2020 school year.}
@@ -48,6 +48,6 @@ the number of entrants is added to the number of withdrawals and that sum is
 divided by the average daily student enrollment.
 }
 \details{
-Last updated 2024-02-22.
+Last updated 2025-10-10.
 }
 \keyword{datasets}
