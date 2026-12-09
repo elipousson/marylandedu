@@ -1,4 +1,4 @@
-# Maryland Public School Attendance (SY 2003-2025)
+# Maryland Public School Attendance (SY 2003-2026)
 
 Attendance data from the Maryland State Department of Education (MSDE).
 The original CSV data files downloaded from MSDE are available in the
@@ -21,7 +21,7 @@ msde_attendance
 
 ## Format
 
-A data frame with 38,808 rows and 18 variables:
+A data frame with 40,622 rows and 18 variables:
 
 - `year`:
 
@@ -123,4 +123,4 @@ Downloads](https://reportcard.msde.maryland.gov/Graphs/#/DataDownloads/datadownl
 
 ## Details
 
-Last updated 2025-10-10.
+Last updated 2026-12-09.

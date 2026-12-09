@@ -1,4 +1,4 @@
-# Maryland Public School Enrollment (SY 2003-2025)
+# Maryland Public School Enrollment (SY 2003-2027)
 
 Enrollment data from the Maryland State Department of Education (MSDE).
 The original CSV data files downloaded from MSDE are available in the
@@ -20,7 +20,7 @@ msde_enrollment
 
 ## Format
 
-A data frame with 274,455 rows and 10 variables:
+A data frame with 311,089 rows and 10 variables:
 
 - `year`:
 
@@ -79,4 +79,4 @@ Downloads](https://reportcard.msde.maryland.gov/Graphs/#/DataDownloads/datadownl
 
 ## Details
 
-Last updated 2025-10-10.
+Last updated 2026-12-09.

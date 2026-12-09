@@ -1,4 +1,4 @@
-# Maryland NCES Directory (SY 2003-2025)
+# Maryland NCES Directory (SY 2003-2027)
 
 Combined data from XLS and XLSX format NCES directory files downloaded
 from the MSDE Data Downloads website. The school name field has been
@@ -15,7 +15,7 @@ md_nces_directory
 
 ## Format
 
-A data frame with 33,000 rows and 14 variables:
+A data frame with 35,837 rows and 14 variables:
 
 - `year`:
 
@@ -80,4 +80,4 @@ Downloads](https://reportcard.msde.maryland.gov/Graphs/#/DataDownloads/datadownl
 
 ## Details
 
-Last updated 2025-10-10.
+Last updated 2026-12-09.

@@ -1,4 +1,4 @@
-# Maryland Student Mobility (SY 2003-2024)
+# Maryland Student Mobility (SY 2003-2026)
 
 Student mobility data from the Maryland State Department of Education
 (MSDE). The original CSV data files downloaded from MSDE are available
@@ -20,7 +20,7 @@ msde_student_mobility
 
 ## Format
 
-A data frame with 36,994 rows and 14 variables:
+A data frame with 40,624 rows and 14 variables:
 
 - `year`:
 
@@ -90,4 +90,4 @@ Downloads](https://reportcard.msde.maryland.gov/Graphs/#/DataDownloads/datadownl
 
 ## Details
 
-Last updated 2025-10-10.
+Last updated 2026-12-09.
