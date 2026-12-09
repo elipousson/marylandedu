@@ -188,7 +188,7 @@ fix_school_name <- function(data) {
 
 msde_enrollment <-
   tibble(path = list.files("data-raw/extdata", full.names = TRUE)) %>%
-  filter(str_detect(path, "Enrollment_")) %>%
+  filter(str_detect(path, "Enrollment[_-]")) %>%
   mutate(
     data = map(
       path,
@@ -259,7 +259,7 @@ usethis::use_data(msde_enrollment, overwrite = TRUE)
 # Student mobility data ----
 msde_student_mobility <- list.files("data-raw/extdata", full.names = TRUE) %>%
   tibble(path = .) %>%
-  filter(str_detect(path, "Student_Mobility_")) %>%
+  filter(str_detect(path, "Student[_-]Mobility[_-]")) %>%
   mutate(
     data = map(
       path,

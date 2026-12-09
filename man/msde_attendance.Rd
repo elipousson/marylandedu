@@ -3,9 +3,9 @@
 \docType{data}
 \name{msde_attendance}
 \alias{msde_attendance}
-\title{Maryland Public School Attendance (SY 2003-2025)}
+\title{Maryland Public School Attendance (SY 2003-2026)}
 \format{
-A data frame with 38,808 rows and 18 variables:
+A data frame with 40,622 rows and 18 variables:
 \describe{
 \item{\code{year}}{School year or academic year, e.g. 2019 for 2019-2020
 school year}
@@ -69,6 +69,6 @@ chronic absenteeism rate in the state's annual academic report cards.
 Variable definitions are based on the \href{https://reportcard.msde.maryland.gov/Definitions/Index}{definitions from the MSDE website}.
 }
 \details{
-Last updated 2025-10-10.
+Last updated 2026-12-09.
 }
 \keyword{datasets}

@@ -3,9 +3,9 @@
 \docType{data}
 \name{msde_enrollment}
 \alias{msde_enrollment}
-\title{Maryland Public School Enrollment (SY 2003-2025)}
+\title{Maryland Public School Enrollment (SY 2003-2027)}
 \format{
-A data frame with 274,455 rows and 10 variables:
+A data frame with 311,089 rows and 10 variables:
 \describe{
 \item{\code{year}}{School or academic year for enrollment count, e.g.
 2019 data is from the start of the 2019-2020 school year.}
@@ -49,6 +49,6 @@ School LEA" as "SEED", and "All Public Schools" as "State". Variable
 definitions are based on the \href{https://reportcard.msde.maryland.gov/Definitions/Index}{definitions from the MSDE website}.
 }
 \details{
-Last updated 2025-10-10.
+Last updated 2026-12-09.
 }
 \keyword{datasets}

@@ -3,9 +3,9 @@
 \docType{data}
 \name{md_nces_directory}
 \alias{md_nces_directory}
-\title{Maryland NCES Directory (SY 2003-2025)}
+\title{Maryland NCES Directory (SY 2003-2027)}
 \format{
-A data frame with 33,000 rows and 14 variables:
+A data frame with 35,837 rows and 14 variables:
 \describe{
 \item{\code{year}}{School year}
 \item{\code{school_number}}{School number}
@@ -38,6 +38,6 @@ both prior to 2010). A grade span value is filled in for older records where
 grade span was stored in the school type column.
 }
 \details{
-Last updated 2025-10-10.
+Last updated 2026-12-09.
 }
 \keyword{datasets}
